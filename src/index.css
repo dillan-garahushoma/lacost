@@ -330,3 +330,12 @@ details p { padding-bottom:21px; max-width:600px; font-size:.96rem; }
   .coverage-inner h2 { font-size:1.45rem; }
   .fan-card,.fan-1 { height:155px; }
 }
+@media (min-width:761px) and (max-height:850px) {
+  .hero { padding-top:30px; }
+  .hero h1 { font-size:clamp(3.4rem,5.3vw,4.7rem); }
+  .hero-desc { margin-top:14px; }
+  .hero-actions { margin-top:16px; }
+  .service-fan { margin-top:28px; }
+  .fan-card { height:clamp(205px,20vw,260px); }
+  .fan-1 { height:clamp(230px,22vw,286px); }
+}
