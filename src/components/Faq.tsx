@@ -8,7 +8,9 @@ const questions = [
   ['Is submitting an enquiry the same as booking?', 'No. The form prepares a WhatsApp message for you to send. Your appointment, scope and pricing are only confirmed when agreed directly with LA COST.'],
 ] as const;
 export function Faq() {
-  return <section className="section shell faq-section"><div><h2>A few things<br />worth knowing.</h2><p>Can't find your answer? <Link className="text-link" to="/contact">Get in touch.</Link></p></div>
+  return <div className="home-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Before you book.</h2>
     <div className="faq-list">{questions.map(([q,a]) => <details key={q}><summary>{q}<Plus size={20} /></summary><p>{a}</p></details>)}</div>
-  </section>;
+    <p className="faq-contact">Still have a question? <Link className="text-link" to="/contact">Get in touch.</Link></p>
+  </div>;
 }

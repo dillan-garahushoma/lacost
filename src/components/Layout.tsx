@@ -27,7 +27,7 @@ export function Layout() {
         <Brand />
         <nav aria-label="Main navigation" className={menu ? 'nav-links open' : 'nav-links'}>
           <NavLink to="/" end>Home</NavLink>
-          <Link to="/#services">Services</Link>
+          <Link to="/#service-explorer">Services</Link>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
           <Link className="btn btn-primary mobile-only" to={quoteUrl()}>Request a quote <ArrowUpRight size={17} /></Link>

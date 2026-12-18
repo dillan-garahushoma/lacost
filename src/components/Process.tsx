@@ -1,17 +1,28 @@
 import { ProcessArt } from './ProcessArt';
-import { GlowCard } from '@/components/ui/spotlight-card';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
 const steps = [
-  { art: 'request', title: 'Tell us what needs doing', desc: 'Choose a service and share a few details about the job.' },
-  { art: 'confirm', title: 'Get it confirmed', desc: 'Speak with Elias about availability, the scope of work and your quote.' },
-  { art: 'arrange', title: 'Make the arrangements', desc: 'Agree on a time and the next steps directly with LA COST.' },
+  { art: 'request', title: 'Describe the job', desc: 'Choose a service and share a few details about what needs attention.' },
+  { art: 'confirm', title: 'Confirm your quote', desc: 'Speak with Elias about availability, the scope of work and cost.' },
+  { art: 'arrange', title: 'Make arrangements', desc: 'Agree on a time and the next steps directly with LA COST.' },
 ] as const;
+
+/** The continuous route visually links the steps. No individual cards or autoplay. */
 export function Process() {
-  return <section className="section shell process">
-    <div className="section-intro"><h2>Getting help should<br />be this simple.</h2><p>One conversation starts the process. We’ll use your details to understand what you need.</p></div>
-    <div className="process-grid">{steps.map((step) => <GlowCard key={step.art} customSize className="process-card"><ProcessArt step={step.art} /><div><h3>{step.title}</h3><p>{step.desc}</p></div></GlowCard>)}</div>
-    <Link className="text-link" to="/quote">Start a request <ArrowUpRight size={18} /></Link>
+  return <section className="home-process" aria-labelledby="process-title">
+    <div className="shell">
+      <div className="journey-heading">
+        <h2 id="process-title">Getting help<br/>should be simple.</h2>
+        <Link className="text-link" to="/quote">Start a request <ArrowUpRight size={18} /></Link>
+      </div>
+      <ol className="journey-track">
+        {steps.map(step => <li key={step.art} className="journey-step">
+          <div className="journey-art"><ProcessArt step={step.art}/></div>
+          <span className="journey-node" aria-hidden="true"/>
+          <div className="journey-copy"><h3>{step.title}</h3><p>{step.desc}</p></div>
+        </li>)}
+      </ol>
+    </div>
   </section>;
 }

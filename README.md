@@ -20,10 +20,10 @@ Deploy `dist/` to static hosting. For HTML5 client routes, configure an SPA fall
 
 - One parent brand, three separate service journeys. Use **warm white (#FAF9F6)** as canvas, **charcoal (#202020)** for content, **yellow (#FFCC05)** for existing brand recognition, and **blue (#2563EB)** for actionable states. The photographs intentionally include yellow/blue objects, natural warm materials and greenery.
 - The original logo is preserved in `public/media/la-cost-logo.png`, used in the footer; the header uses a compact text wordmark. The hero fan lets visitors see and choose all three services, with depth and interaction but no autoplay.
-- Homepage: proposition → clickable service fan → rationale → illustrated three-step process → coverage → FAQ → conversion. Each service page presents the applicable tasks and links directly into its own preselected quote flow.
+- Homepage: proposition and clickable service fan → interactive editorial service explorer with preselected task links → continuous illustrated journey → local coverage → FAQ/conversion composition. Each service page presents the applicable tasks and links directly into its own preselected quote flow.
 - Quote flow: category → service-specific details → name/review → explicit WhatsApp handoff. Delivery needs collection and destination; maintenance and pest control need a suburb. No message is automatically sent. The site does not store quote drafts or promise a booking, price, availability, or a response time.
 - No unverified testimonials, company sizes, accreditations, price promises, emergency coverage, or service areas beyond Durban and surrounds. Confirm pest control operator registration, electrical contractor scope, insurance, actual availability, and client-approved brand assets/content before launch.
-- Imagery is illustrative stock, not a portfolio or representations of LA COST staff/equipment.
+- Imagery is illustrative stock, not a portfolio or representations of LA COST staff/equipment. Read [homepage art direction](docs/homepage-art-direction.md) for the next campaign asset pass.
 
 ## Competitive scan and technology trade-offs
 
@@ -49,6 +49,7 @@ src/
   lib/              Service definitions, contact configuration and utilities
   pages/            Route-specific pages
   index.css         Tailwind entry and global design tokens
+  home.css          Scoped editorial homepage layouts
   main.tsx          Router and application mounting
 public/media/       Local optimised illustrations/photos and original logo
 components.json     shadcn CLI configuration

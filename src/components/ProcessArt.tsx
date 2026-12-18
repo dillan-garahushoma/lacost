@@ -1,29 +1,37 @@
-import { useId } from 'react';
-
-/** Original, lightweight line-art scenes. Decorative, with adjacent accessible explanations. */
+/** Original line-art stages; each scene is decorative and explained by its adjacent text. */
 export function ProcessArt({ step }: { step: 'request' | 'confirm' | 'arrange' }) {
-  const id = useId();
-  return <svg viewBox="0 0 300 152" fill="none" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="process-art">
-    <defs><pattern id={id} width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#cdd5df"/></pattern></defs>
-    <path d="M44 128H256" stroke="#bbbcb6" strokeWidth="1.5" strokeDasharray="3 6"/>
-    <circle cx="150" cy="75" r="65" fill={'url(#'+id+')'}/>
-    <g stroke="#252b32" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+  return <svg viewBox="0 0 300 170" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="process-art">
+    <ellipse cx="150" cy="151" rx="94" ry="8" fill="#e7e7df"/>
+    <circle cx="151" cy="83" r="67" fill={step === 'confirm' ? '#f7efcc' : '#e8eefb'}/>
+    <g stroke="#252b32" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
       {step === 'request' && <>
-        <rect x="102" y="16" width="72" height="117" rx="10" fill="#FAF9F6"/><path d="M122 30h32M130 121h16"/>
-        <rect x="113" y="47" width="50" height="34" rx="5" fill="#E6EDFD"/><path d="m123 63 6 6 12-14" stroke="#2563eb"/>
-        <path d="M117 94h43M117 104h29"/>
-        <path d="M171 61h50v26h-12l-7 8v-8h-31z" fill="#ffcb05"/><path d="M182 73h28"/>
+        <rect x="107" y="15" width="76" height="133" rx="12" fill="#faf9f6"/>
+        <path d="M129 28h31M136 135h18"/>
+        <rect x="119" y="48" width="52" height="42" rx="6" fill="#e8eefb" stroke="#2563eb"/>
+        <path d="m131 68 8 8 17-18" stroke="#2563eb" strokeWidth="2.7"/>
+        <path d="M120 102h47M120 115h35"/>
+        <path d="M174 59h56a7 7 0 0 1 7 7v21a7 7 0 0 1-7 7h-9l-12 12V94h-35a7 7 0 0 1-7-7V66a7 7 0 0 1 7-7Z" fill="#ffcc05"/>
+        <path d="M184 75h35M184 83h22"/>
+        <path d="M78 30l-8-8M72 43H59" stroke="#2563eb"/>
       </>}
       {step === 'confirm' && <>
-        <rect x="97" y="30" width="106" height="100" rx="6" fill="#FAF9F6"/><path d="M97 49h106M117 23v17M182 23v17"/>
-        <path d="M114 65h22m11 0h22M114 78h22m11 0h22M114 91h22m11 0h22"/><circle cx="185" cy="99" r="25" fill="#E6EDFD" stroke="#2563eb"/><path d="m174 99 8 8 15-18" stroke="#2563eb" strokeWidth="3"/>
-        <path d="M215 38l13-9M219 47h17" stroke="#e6b300"/>
+        <rect x="83" y="37" width="127" height="109" rx="8" fill="#faf9f6"/>
+        <path d="M83 60h127M108 27v20M185 27v20"/>
+        <path d="M101 78h23m14 0h22M101 92h23m14 0h22M101 106h23m14 0h22M101 120h20"/>
+        <circle cx="203" cy="110" r="34" fill="#e8eefb" stroke="#2563eb"/>
+        <path d="m189 110 10 10 19-23" stroke="#2563eb" strokeWidth="3"/>
+        <path d="M230 39l10-9M236 52h12" stroke="#2563eb"/>
       </>}
       {step === 'arrange' && <>
-        <path d="m68 77 84-58 84 58" fill="#FAF9F6"/><path d="M82 72v57h137V66" fill="#FAF9F6"/>
-        <path d="M136 128V87h31v42M92 90h27v22H92zM179 90h27v22h-27z" fill="#E6EDFD"/>
-        <path d="M64 129h173"/><path d="M189 29V17h17v24" fill="#ffcb05"/>
-        <circle cx="215" cy="107" r="26" fill="#ffcb05"/><path d="m204 107 8 8 16-18" strokeWidth="3"/>
+        <path d="M70 84 151 25l82 59" fill="#faf9f6"/>
+        <path d="M86 75v70h130V75" fill="#faf9f6"/>
+        <path d="M136 145v-45h31v45" fill="#e8eefb"/>
+        <path d="M97 94h26v24H97zM179 94h26v24h-26z" fill="#e8eefb"/>
+        <path d="M70 145h166"/>
+        <path d="M185 48V24h17v37" fill="#ffcc05"/>
+        <circle cx="220" cy="121" r="29" fill="#ffcc05"/>
+        <path d="m208 121 9 9 16-20" strokeWidth="2.8"/>
+        <path d="M69 37l-10-8M58 48H46" stroke="#2563eb"/>
       </>}
     </g>
   </svg>;
