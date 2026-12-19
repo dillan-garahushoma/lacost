@@ -23,7 +23,7 @@ Deploy `dist/` to static hosting. For HTML5 client routes, configure an SPA fall
 - Homepage: proposition and clickable service fan → interactive editorial service explorer with preselected task links → continuous illustrated journey → local coverage → FAQ/conversion composition. Each service page presents the applicable tasks and links directly into its own preselected quote flow.
 - Quote flow: category → service-specific details → name/review → explicit WhatsApp handoff. Delivery needs collection and destination; maintenance and pest control need a suburb. No message is automatically sent. The site does not store quote drafts or promise a booking, price, availability, or a response time.
 - No unverified testimonials, company sizes, accreditations, price promises, emergency coverage, or service areas beyond Durban and surrounds. Confirm pest control operator registration, electrical contractor scope, insurance, actual availability, and client-approved brand assets/content before launch.
-- Imagery is illustrative stock, not a portfolio or representations of LA COST staff/equipment. Read [homepage art direction](docs/homepage-art-direction.md) for the next campaign asset pass.
+- Homepage imagery is an original AI-generated illustrative campaign; other service pages currently retain stock photography. Neither is a portfolio or representation of verified LA COST staff/equipment. Read [homepage art direction](docs/homepage-art-direction.md) and [generation prompts](docs/homepage-photography-prompts.md).
 
 ## Competitive scan and technology trade-offs
 
@@ -77,4 +77,4 @@ The three photos use the Unsplash License and are locally optimised for this sit
 - Maintenance: [Samuel Cruz](https://unsplash.com/photos/a-man-using-a-driller-on-a-piece-of-wood-cVB7mVf5_KA).
 - Pest-control visual (well-kept home, not a treatment demonstration): [Miguel luiz Tinoco](https://unsplash.com/photos/a-white-front-door-with-stone-siding-and-green-foliage-zcUt3DSPMtA).
 
-Replace illustrative imagery with approved LA COST photographs or commissioned brand campaign images before final delivery if available.
+The homepage campaign is generated and stored locally in `public/media/home/`. Obtain client approval of illustrative imagery and replace it with authentic LA COST photographs where available before publication.

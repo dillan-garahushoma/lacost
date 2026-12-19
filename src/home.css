@@ -442,3 +442,10 @@
   .explorer-panel:not([hidden]) { animation:none; }
   .explorer-tab:hover .explorer-chevron { transform:none; }
 }
+
+/* Art-directed crops: preserve faces in the tilted desktop cards and the relevant
+   equipment/action in the shallow mobile strips. */
+.home-hero .fan-card img { object-position: var(--fan-position, 50% 50%); }
+@media (max-width:760px) {
+  .home-hero .fan-card img { object-position: var(--fan-mobile-position, var(--fan-position, 50% 50%)); }
+}

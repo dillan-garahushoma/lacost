@@ -14,9 +14,9 @@ The spotlight primitive remains in the relevant quote-service and individual tas
 
 ## Asset handoff
 
-The photographs currently in the site are illustrative stock. They are temporarily reused in the fan and wide explorer until the agreed asset-generation phase. No stock image is claimed to show actual staff, equipment or work.
+The homepage now uses six original AI-generated campaign photographs; the hero and explorer have distinct compositions. These illustrative images do not show verified LA COST staff, equipment or completed work. The prompt set is recorded in [homepage photography prompts](homepage-photography-prompts.md).
 
-Change the independent slots in `src/lib/home-visuals.ts` once approved assets exist. Store WebP assets in `public/media/home/`, include intrinsic dimensions when available, and use accurate alt text. The slot names below are suggested—not existing asset files.
+The independent slots in `src/lib/home-visuals.ts` now reference optimised WebP files in `public/media/home/`, with intrinsic dimensions and descriptive alt text. The optional local coverage photograph has not been produced; the schematic artwork remains in place.
 
 | Slot | Target composition | Intent |
 |---|---|---|

@@ -1,42 +1,53 @@
-import { getService, type ServiceId } from './services';
+import type { ServiceId } from './services';
 
 export interface HomeVisual {
   src: string;
   alt: string;
   position: string;
+  mobilePosition?: string;
+  width?: number;
+  height?: number;
 }
 
 interface HomeServiceVisuals {
-  /** Portrait crop. Separate slot for campaign-specific photography. */
+  /** Portrait campaign image for the hero fan. */
   fan: HomeVisual;
-  /** Wide editorial crop. Independent from the fan so the image can tell a different story. */
+  /** Independent wide editorial composition for the service explorer. */
   feature: HomeVisual;
 }
 
-function stockFallback(id: ServiceId, position?: string): HomeVisual {
-  const service = getService(id);
-  if (!service) throw new Error('Missing homepage visual source for '+id);
-  return { src: service.image, alt: service.alt, position: position ?? service.position };
+function campaignVisual(
+  file: string,
+  alt: string,
+  position: string,
+  aspect: 'portrait' | 'landscape',
+  mobilePosition?: string,
+): HomeVisual {
+  return {
+    src: `/media/home/${file}.webp`,
+    alt,
+    position,
+    mobilePosition,
+    width: aspect === 'portrait' ? 864 : 1400,
+    height: aspect === 'portrait' ? 1152 : 700,
+  };
 }
 
-/**
- * Each cell is independently replaceable with the approved local asset's src, alt and crop position.
- * Existing local stock assets are intentional temporary fallbacks.
- */
+/** Illustrative AI-generated campaign images, not depictions of verified employees or completed work. */
 export const homeVisuals = {
   delivery: {
-    fan: stockFallback('delivery'),
-    feature: stockFallback('delivery', '50% 52%'),
+    fan: campaignVisual('delivery-fan', 'Courier carrying a parcel beside a white delivery van', '50% 8%', 'portrait', '50% 45%'),
+    feature: campaignVisual('delivery-feature', 'Courier handing a parcel to a customer outside a home beside a van', '52% 50%', 'landscape'),
   },
   'property-maintenance': {
-    fan: stockFallback('property-maintenance'),
-    feature: stockFallback('property-maintenance', '50% 47%'),
+    fan: campaignVisual('maintenance-fan', 'Tradesperson painting the outside wall of a home with a roller', '50% 40%', 'portrait', '50% 34%'),
+    feature: campaignVisual('maintenance-feature', 'Tradesperson pressure-washing paving outside a home', '42% 50%', 'landscape'),
   },
   'pest-control': {
-    fan: stockFallback('pest-control'),
-    feature: stockFallback('pest-control', '50% 48%'),
+    fan: campaignVisual('pest-fan', 'Inspector using a flashlight beside a closed rodent monitoring station', '50% 15%', 'portrait', '50% 72%'),
+    feature: campaignVisual('pest-feature', 'Inspector checking an under-sink cabinet with a flashlight', '57% 50%', 'landscape'),
   },
 } satisfies Record<ServiceId, HomeServiceVisuals>;
 
-/** Optional wide local campaign visual; the original schematic is the current fallback. */
+/** Retain the original schematic coverage illustration for a lighter composition. */
 export const homeCoverageVisual: HomeVisual | null = null;

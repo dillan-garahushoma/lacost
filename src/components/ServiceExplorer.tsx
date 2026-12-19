@@ -42,7 +42,7 @@ export function ServiceExplorer() {
           className="explorer-panel">
           {selected === index && <>
             <div className="explorer-media">
-              <img src={visual.src} alt={visual.alt} style={{objectPosition:visual.position}} loading="lazy" decoding="async"/>
+              <img src={visual.src} alt={visual.alt} width={visual.width} height={visual.height} style={{objectPosition:visual.position}} loading="lazy" decoding="async"/>
             </div>
             <div className="explorer-detail">
               <div className="explorer-copy">
