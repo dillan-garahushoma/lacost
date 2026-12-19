@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, MessageCircle, LockKeyhole } from 'lucide-react';
 import { getService, services, type ServiceId, PHONE, PHONE_URI } from '@/lib/services';
 import { GlowCard } from '@/components/ui/spotlight-card';
@@ -74,5 +74,6 @@ function QuoteFlow({ initial }: { initial: QuoteDraft }) {
 }
 export function QuotePage() {
   const [params] = useSearchParams();
-  return <QuoteFlow key={params.toString()} initial={initialDraft(params)} />;
+  const location = useLocation();
+  return <QuoteFlow key={location.key + params.toString()} initial={initialDraft(params, location.state)} />;
 }

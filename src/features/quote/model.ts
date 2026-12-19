@@ -1,3 +1,4 @@
+import { readDeliveryRoute } from '@/features/services/route-request';
 import { getService, WA_URL, type ServiceId } from '@/lib/services';
 
 export interface QuoteDraft {
@@ -12,10 +13,10 @@ export interface QuoteDraft {
 }
 export type QuoteErrors = Partial<Record<keyof QuoteDraft, string>>;
 export const emptyDraft: QuoteDraft = { service: '', task: '', pickup: '', destination: '', suburb: '', details: '', preferredDate: '', name: '' };
-export function initialDraft(query: URLSearchParams): QuoteDraft {
+export function initialDraft(query: URLSearchParams, state?: unknown): QuoteDraft {
   const service = getService(query.get('service') ?? undefined);
   const task = query.get('task') ?? '';
-  return { ...emptyDraft, service: service?.id ?? '', task: service && (service.tasks as readonly string[]).includes(task) ? task : '' };
+  return { ...emptyDraft, ...(service?.id === 'delivery' ? readDeliveryRoute(state) : {}), service: service?.id ?? '', task: service && (service.tasks as readonly string[]).includes(task) ? task : '' };
 }
 export function validateDetails(draft: QuoteDraft): QuoteErrors {
   const errors: QuoteErrors = {};
