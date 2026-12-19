@@ -59,10 +59,8 @@ img { max-width:100%; display:block; }
 
 .header { position:sticky; top:0; z-index:40; border-bottom:1px solid #e6e4df; background:rgba(250,249,246,.95); backdrop-filter:blur(15px); }
 .nav-inner { height:78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-.brand { font-weight:900; font-size:1.73rem; line-height:1; letter-spacing:-.12em; color:#151515; display:flex; align-items:baseline; flex-shrink:0; }
-.brand span { color:#202020; position:relative; padding-left:4px; }
-.brand span::after { content:""; height:4px; background:var(--yellow); width:100%; position:absolute; left:3px; bottom:-5px; }
-.brand i { width:7px; height:7px; border-radius:50%; background:var(--yellow); margin-left:5px; }
+.brand { display:flex; align-items:center; flex-shrink:0; }
+.brand img { display:block; width:72px; height:auto; mix-blend-mode:multiply; }
 .nav-links { display:flex; align-items:center; gap:27px; font-size:.91rem; font-weight:560; }
 .nav-links a:not(.btn):hover,.nav-links a.active { color:var(--primary); }
 .nav-right { display:flex; align-items:center; gap:18px; }
