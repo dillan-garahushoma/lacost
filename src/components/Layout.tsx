@@ -10,7 +10,7 @@ export function Layout() {
   useEffect(() => {
     setMenu(false);
     const service = services.find(item => location.pathname === serviceUrl(item.id));
-    const titles: Record<string,string> = {'/about':'About', '/contact':'Contact', '/quote':'Request a quote', '/privacy':'Privacy'};
+    const titles: Record<string,string> = {'/services':'Services', '/about':'About', '/contact':'Contact', '/quote':'Request a quote', '/privacy':'Privacy'};
     document.title = location.pathname === '/' ? 'LA COST — Everyday services, made simpler.' : (service?.title ?? titles[location.pathname] ?? 'Page not found') + ' | LA COST';
     if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
     else requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' }));
@@ -27,7 +27,7 @@ export function Layout() {
         <Brand />
         <nav aria-label="Main navigation" className={menu ? 'nav-links open' : 'nav-links'}>
           <NavLink to="/" end>Home</NavLink>
-          <Link to="/#service-explorer">Services</Link>
+          <NavLink to="/services">Services</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
           <Link className="btn btn-primary mobile-only" to={quoteUrl()}>Request a quote <ArrowUpRight size={17} /></Link>

@@ -11,7 +11,7 @@ type Question = readonly [string, string];
 function ServiceBreadcrumb({ service }: { service: ServiceId }) {
   const current = services.find(s => s.id === service);
   return <nav className="service-breadcrumb" aria-label="Breadcrumb">
-    <Link to="/#service-explorer"><ArrowLeft size={16}/> All services</Link><span aria-hidden="true">/</span><span aria-current="page">{current?.title}</span>
+    <Link to="/services"><ArrowLeft size={16}/> All services</Link><span aria-hidden="true">/</span><span aria-current="page">{current?.title}</span>
   </nav>;
 }
 

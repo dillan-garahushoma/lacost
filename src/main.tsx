@@ -5,6 +5,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Layout } from '@/components/Layout';
 import { Home } from '@/pages/Home';
 import { ServicePage } from '@/pages/ServicePage';
+import { ServicesPage } from '@/pages/Services';
 import { QuotePage } from '@/pages/Quote';
 import { About } from '@/pages/About';
 import { Contact } from '@/pages/Contact';
@@ -16,7 +17,7 @@ import './index.css';
 const root = document.getElementById('root');
 if (!root) throw new Error('Application root is missing.');
 createRoot(root).render(<StrictMode><ErrorBoundary><BrowserRouter><Routes><Route element={<Layout />}>
-  <Route index element={<Home />} /><Route path="services/:id" element={<ServicePage />} />
+  <Route index element={<Home />} /><Route path="services" element={<ServicesPage />} /><Route path="services/:id" element={<ServicePage />} />
   <Route path="quote" element={<QuotePage />}/><Route path="about" element={<About />}/>
   <Route path="contact" element={<Contact />}/><Route path="privacy" element={<Privacy />}/>
   <Route path="*" element={<NotFound />}/>
